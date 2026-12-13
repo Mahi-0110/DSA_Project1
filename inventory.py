@@ -1,0 +1,86 @@
+print("================================ SNACKAGEDDON SURVIVAL INVENTORY SYSTEM================================\n"
+    "1. Add Item\n"
+    "2. Remove Item\n"
+    "3. Display Inventory\n"
+    "4. Search Item\n"
+    "5. Count Item\n"
+    "6. Find First Occurrence\n"
+    "7. Find All Occurrence\n"
+    "0. Exit")
+inventory_=[
+        "Pizza",
+        "Water",
+        "Medicine",
+        "Pizza",
+        "Energy Drink"
+]
+
+def user_choice():
+    while True:
+        user = int(input("enter your choice:"))
+        if user == 1:
+            add_new_item()
+        elif user == 2:
+            remove_existing_item()
+        elif user == 3:
+            print(inventory_)
+        elif user == 4:
+            search_item()
+        elif user == 5:
+            count_item()
+        elif user == 6:
+            print(find_first_item())
+        elif user ==7:
+            
+            find_all_occurence()
+        elif user == 0:
+            print("Thank you for Visting")
+            break
+        else:
+            print("Vaild input")
+            
+
+#Add a new item.
+def add_new_item():
+    admin_input = input("Enter New Item:")
+    inventory_.append(admin_input)
+    print("Item added successfully!")
+#Remove Items
+def remove_existing_item():
+    admin_remove = input("Enter Item:")
+    if admin_remove in inventory_:
+        inventory_.remove(admin_remove)
+        print("Item removed successfully!")
+    else:
+        print("Not found")
+#Search Items
+def search_item():
+    admin_search = input("Enter Item:")
+    if admin_search in inventory_:
+        print(f"{admin_search} is Found")
+    else:
+        print(f"{admin_search} is not found")
+#Count Items
+def count_item():
+    admin_count = input("Enter Item:")
+    count =0
+    for i in range(len(inventory_)):
+        if inventory_[i] == admin_count:
+            count+=1
+    print(count)
+#Find the First Occurence
+def find_first_item():
+    target = input("Enter Item here:")
+    for i in range(len(inventory_)):
+        if inventory_[i] == target:
+            return i
+
+    
+def find_all_occurence():
+    target = input("Enter Item:")
+    result = []
+    for i in range(len(inventory_)):
+        if target == inventory_[i]:
+            result.append(i)
+    print(f"{target}:{result}")
+user_choice()
