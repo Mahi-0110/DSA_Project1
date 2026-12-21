@@ -6,45 +6,64 @@ print("================================ SNACKAGEDDON SURVIVAL INVENTORY SYSTEM==
     "5. Count Item\n"
     "6. Find First Occurrence\n"
     "7. Find All Occurrence\n"
+    "8. Find total_all_items\n"
+    "9. Find first and last_item\n"
+    "10. find_longest_item\n"
     "0. Exit")
-inventory_=[
+inventory_=  [
         "Pizza",
+        "Energy Drink",
         "Water",
-        "Medicine",
         "Pizza",
-        "Energy Drink"
+        "Medicine"
 ]
 
 def user_choice():
     while True:
-        user = int(input("enter your choice:"))
-        if user == 1:
-            add_new_item()
-        elif user == 2:
-            remove_existing_item()
-        elif user == 3:
-            print(inventory_)
-        elif user == 4:
-            search_item()
-        elif user == 5:
-            count_item()
-        elif user == 6:
-            print(find_first_item())
-        elif user ==7:
+        try:
+            user = int(input("enter your choice:"))
+        
+            if user == 1:
+                add_new_item()
+            elif user == 2:
+                remove_existing_item()
+            elif user == 3:
+                print(inventory_)
+            elif user == 4:
+                search_item()
+            elif user == 5:
+                count_item()
+            elif user == 6:
+                print(find_first_item())
+            elif user ==7:
+                
+                find_all_occurence()
+            elif user ==8:
+                print(total_all_items())
+            elif user ==9:
+                print(first_last_item())
+            elif user == 10:
+                print(find_longest_item())
+
+            elif user == 0:
+                print("Thank you for Visting")
+                break
+            else:
+                print("Vaild input")
+        except ValueError:
+            print("Enter Vaild Input In Intger")
             
-            find_all_occurence()
-        elif user == 0:
-            print("Thank you for Visting")
-            break
-        else:
-            print("Vaild input")
             
 
 #Add a new item.
 def add_new_item():
-    admin_input = input("Enter New Item:")
-    inventory_.append(admin_input)
-    print("Item added successfully!")
+    admin_input = input("Enter New Item:").split(',')
+    for item in admin_input:
+        cleaned_items=item.strip()
+        if item.strip():
+            inventory_.append(cleaned_items)
+        
+        
 #Remove Items
 def remove_existing_item():
     admin_remove = input("Enter Item:")
@@ -74,8 +93,8 @@ def find_first_item():
     for i in range(len(inventory_)):
         if inventory_[i] == target:
             return i
-
-    
+    else:
+        return "No Item is Found"    
 def find_all_occurence():
     target = input("Enter Item:")
     result = []
@@ -83,4 +102,25 @@ def find_all_occurence():
         if target == inventory_[i]:
             result.append(i)
     print(f"{target}:{result}")
+def total_all_items():
+    total = len(inventory_)
+    return total
+def first_last_item():
+    if len(inventory_) == 0:
+        return "Inventory is Zero"
+    return f"First Item:{inventory_[0]},Last Item: {inventory_[len(inventory_)-1]}"
+
+def find_longest_item():
+    if len(inventory_)==0:
+        return "Inventory is Empty"
+    long_est = inventory_[0]
+    for i in range(len(inventory_)):
+        if len(inventory_[i])>len(long_est):
+            long_est=inventory_[i]
+
+    return long_est
+
+
+    
+
 user_choice()
