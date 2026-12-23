@@ -9,6 +9,9 @@ print("================================ SNACKAGEDDON SURVIVAL INVENTORY SYSTEM==
     "8. Find total_all_items\n"
     "9. Find first and last_item\n"
     "10. find_longest_item\n"
+    "11. inventory_frequency\n"
+    "12. Highest frequency\n"
+    "13. Least Frequency\n"
     "0. Exit")
 inventory_=  [
         "Pizza",
@@ -44,10 +47,17 @@ def user_choice():
                 print(first_last_item())
             elif user == 10:
                 print(find_longest_item())
+            elif user == 11:
+                print(inventory_frequency())
+            elif user == 12:
+                print(highest_frequency_())
+            elif user == 13:
+                print(least_frequency_())
 
             elif user == 0:
                 print("Thank you for Visting")
                 break
+
             else:
                 print("Vaild input")
         except ValueError:
@@ -119,6 +129,40 @@ def find_longest_item():
             long_est=inventory_[i]
 
     return long_est
+def inventory_frequency():
+    frequency_={}
+    for num in inventory_:
+        frequency_[num]=frequency_.get(num,0)+1
+    return frequency_
+def highest_frequency_():
+    frequency = inventory_frequency()
+    highest = 0
+    if len(inventory_) == 0:
+        return 
+    res =[]
+    for item,count in frequency.items():
+        if count>highest:
+            highest = count
+            res.clear()
+            res.append(item)
+        elif count == highest:
+            res.append(item)
+        
+    return res
+def least_frequency_():
+    frequency_=inventory_frequency()
+    res = []
+    lowest =float('inf')
+    for item,count in frequency_.items():
+        if count<lowest:
+            lowest = count
+            res.clear()
+            res.append(item)
+        elif count == lowest:
+            res.append(item)
+        else:
+            pass
+    return res 
 
 
     
